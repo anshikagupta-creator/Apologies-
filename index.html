@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Message</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #0b0f1a;
+      font-family: Arial;
+      overflow: hidden;
+    }
+
+    /* phone screen */
+    .screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    /* start button */
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      background: #60a5fa;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* notification */
+    .notif {
+      position: fixed;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 350px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 12px;
+      border-radius: 12px;
+      color: white;
+      font-size: 14px;
+      transition: 0.6s ease;
+    }
+
+    .show {
+      top: 20px;
+    }
+
+    .title {
+      color: #60a5fa;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="screen">
+
+    <button onclick="start()">📲 Start System Message</button>
+
+  </div>
+
+  <!-- notifications -->
+  <div class="notif" id="n1"><span class="title">Anshika</span><br>Hey… I need to say something</div>
+
+  <div class="notif" id="n2"><span class="title">Anshika</span><br>Everything is my fault 🤍</div>
+
+  <div class="notif" id="n3"><span class="title">System</span><br>Apology detected from Anshika</div>
+
+  <div class="notif" id="n4"><span class="title">Anshika</span><br>I’m really sorry, Dhruv 💭</div>
+
+  <div class="notif" id="n5"><span class="title">Anshika</span><br>I never meant to hurt you 💛</div>
+
+  <div class="notif" id="n6"><span class="title">Final Message</span><br>I am extremely sorry, Dhruv 💙</div>
+
+  <script>
+    let i = 1;
+
+    function start() {
+      let interval = setInterval(() => {
+        if (i <= 6) {
+          document.getElementById("n" + i).classList.add("show");
+          setTimeout(() => {
+            document.getElementById("n" + i).classList.remove("show");
+          }, 2500);
+          i++;
+        } else {
+          clearInterval(interval);
+        }
+      }, 2000);
+    }
+  </script>
+
+</body>
+
+</html>
